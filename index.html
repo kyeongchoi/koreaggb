@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>한국지오지브라연구소 | Korean GeoGebra Institute</title>
+    <meta
+      name="description"
+      content="한국지오지브라연구소(geogebra.or.kr) 공식 웹사이트 — 지오지브라 인터랙티브 3D·수학 모델링 자료실, 동영상 강의, 출간 도서, 네이버 카페 및 공식 밴드 커뮤니티."
+    />
+    <meta property="og:title" content="한국지오지브라연구소 | Korean GeoGebra Institute" />
+    <meta
+      property="og:description"
+      content="수학을 보고, 만지고, 직접 탐구하는 공간. 지오지브라 142+ 인터랙티브 자료, 동영상 강의, 출간 도서, 카페·밴드 커뮤니티."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cellipse cx='32' cy='32' rx='21' ry='14' transform='rotate(-26 32 32)' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3Ccircle cx='18' cy='24' r='4' fill='%23a5b4fc' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ccircle cx='35' cy='16' r='4' fill='%23a5b4fc' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='26' r='4' fill='%23a5b4fc' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ccircle cx='42' cy='45' r='4' fill='%23a5b4fc' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='43' r='4' fill='%23a5b4fc' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         Header
+         ==================================================================== -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="한국지오지브라연구소 홈">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect width="48" height="48" rx="12" fill="#4F46E5" />
+            <ellipse
+              cx="24"
+              cy="24"
+              rx="15.5"
+              ry="10.2"
+              transform="rotate(-26 24 24)"
+              stroke="#FFFFFF"
+              stroke-width="2.6"
+            />
+            <circle cx="13.5" cy="18.2" r="3" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="1.3" />
+            <circle cx="26.5" cy="12.2" r="3" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="1.3" />
+            <circle cx="37.4" cy="19.6" r="3" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="1.3" />
+            <circle cx="31.2" cy="33.8" r="3" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="1.3" />
+            <circle cx="15.8" cy="32.2" r="3" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="1.3" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">한국지오지브라연구소</span>
+            <span class="brand-sub">Korean GeoGebra Institute</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="주 메뉴">
+          <a href="#featured" class="nav-link">추천 컬렉션</a>
+          <a href="#resources" class="nav-link">자료실</a>
+          <a href="#lectures" class="nav-link">동영상 강의</a>
+          <a href="#books" class="nav-link">출간 도서</a>
+          <a href="#community" class="nav-link">커뮤니티</a>
+          <a href="#about" class="nav-link">연구소 소개</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://www.geogebra.org/download"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            GeoGebra 다운로드
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav class="mobile-drawer-links" aria-label="모바일 메뉴">
+        <a href="#featured">추천 컬렉션</a>
+        <a href="#resources">인터랙티브 자료실 (142+)</a>
+        <a href="#lectures">동영상 강의 &amp; 매뉴얼</a>
+        <a href="#books">출간 도서</a>
+        <a href="#community">커뮤니티 (카페 · 밴드)</a>
+        <a href="#about">연구소 소개</a>
+        <a
+          href="https://www.geogebra.org/download"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="margin-top: 8px"
+        >
+          GeoGebra 공식 다운로드
+        </a>
+      </nav>
+    </div>
+
+    <main>
+      <!-- ==================================================================
+           Hero Section
+           ================================================================== -->
+      <section class="hero">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow-dot"></span>
+              <span>GeoGebra Institute of KSTM · Since 2008</span>
+            </div>
+            <h1 class="hero-title">
+              수학을 보고, 만지고,<br />
+              <span class="hero-title-accent">직접 탐구하는 공간</span>
+            </h1>
+            <p class="hero-desc">
+              한국지오지브라연구소 공식 허브입니다. 최경식 소장과 연구소가 제작한
+              <strong>142개 이상의 인터랙티브 지오지브라 자료</strong>, 기초·수학그림 동영상 강의,
+              출간 도서, 그리고 <strong>네이버 카페·공식 밴드</strong> 커뮤니티를 한곳에서 만나보세요.
+            </p>
+            <div class="hero-actions">
+              <a href="#resources" class="btn btn-primary btn-lg">인터랙티브 자료실 탐색</a>
+              <a href="#lectures" class="btn btn-secondary btn-lg">동영상 강의 보기</a>
+              <a
+                href="https://www.band.us/@geogebra"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-lg"
+              >
+                공식 밴드 ↗
+              </a>
+            </div>
+
+            <div class="hero-stats" aria-label="연구소 주요 현황">
+              <div class="stat-item">
+                <span class="stat-value mono">142+</span>
+                <span class="stat-label">GeoGebra 책·활동</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value mono">10,668+</span>
+                <span class="stat-label">네이버 카페 회원</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value mono">3,499+</span>
+                <span class="stat-label">공식 밴드 멤버</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value mono">2008~</span>
+                <span class="stat-label">18년+ 수학교육 연구</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive Showcase Stage -->
+          <div class="hero-stage" aria-label="대표 지오지브라 체험 무대">
+            <div class="stage-toolbar">
+              <div class="stage-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="stage-title-bar" id="stageTitleBar">태양-지구-달 모델링</div>
+              <button type="button" class="btn btn-ghost btn-sm" id="stageExpandBtn">
+                크게 보기 ⤢
+              </button>
+            </div>
+
+            <div class="stage-viewport" id="stageViewport">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+
+            <div class="stage-switcher" id="stageSwitcher" role="tablist" aria-label="체험 모델 선택">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Featured Curated Collections
+           ================================================================== -->
+      <section class="section" id="featured">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Featured Collections</span>
+              <h2 class="section-title">대표 지오지브라 작품집</h2>
+              <p class="section-desc">
+                한국의 문화유산과 반 고흐 명화 작도부터 위상수학·공학수학까지,
+                연구소의 대표 지오지브라 북(Book) 컬렉션을 만나보세요.
+              </p>
+            </div>
+            <a
+              href="https://www.geogebra.org/u/kyeong"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              GeoGebra 전체 프로필 ↗
+            </a>
+          </div>
+
+          <div class="featured-grid" id="featuredGrid">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Interactive GeoGebra Resource Library
+           ================================================================== -->
+      <section class="section section-white" id="resources">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Interactive Library · geogebra.org/u/kyeong</span>
+              <h2 class="section-title">지오지브라 인터랙티브 자료실</h2>
+              <p class="section-desc">
+                카드를 클릭하면 웹사이트 안에서 바로 GeoGebra 애플릿을 조작하거나 Book으로 이동할 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="controls-top">
+              <div class="search-box">
+                <svg
+                  class="search-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                </svg>
+                <input
+                  type="search"
+                  id="resourceSearch"
+                  class="search-input"
+                  placeholder="제목, 주제 또는 자료 ID 검색 (예: 전개도, 보로노이, 고흐, 태양계, 미분...)"
+                  aria-label="지오지브라 자료 검색"
+                />
+              </div>
+
+              <div class="type-toggle" id="typeToggle" role="group" aria-label="자료 유형 필터">
+                <button type="button" class="type-btn active" data-type="all">전체</button>
+                <button type="button" class="type-btn" data-type="activity">활동 (Activity)</button>
+                <button type="button" class="type-btn" data-type="book">책 (Book)</button>
+              </div>
+            </div>
+
+            <div class="category-pills" id="categoryPills" role="group" aria-label="주제별 분류">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="resultsCount">총 142개 자료</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetFilterBtn" style="display: none">
+              필터 초기화
+            </button>
+          </div>
+
+          <div class="resources-grid" id="resourcesGrid">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <div class="load-more-wrap" id="loadMoreWrap">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+              <button type="button" class="btn btn-secondary" id="loadMoreBtn">
+                자료 더 보기
+              </button>
+              <button type="button" class="btn btn-ghost" id="showAllBtn">
+                전체 펼치기
+              </button>
+            </div>
+            <span class="stat-label" id="loadMoreStatus"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Video Lectures & Usage Guides
+           ================================================================== -->
+      <section class="section" id="lectures">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Lectures &amp; Documentation</span>
+              <h2 class="section-title">동영상 강의 &amp; 사용법 가이드</h2>
+              <p class="section-desc">
+                지오지브라 입문자부터 교사 연수·수학 그림 전문가까지 단계별로 학습할 수 있는
+                연구소 공식 강의와 문서입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="강의 및 가이드 분류">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="basic">
+              기초 강의 · 6시간 연수
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="drawing">
+              수학 그림 실황 (7강)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guides">
+              사용법 문서 &amp; 도구
+            </button>
+          </div>
+
+          <!-- Tab 1: Basic Lectures & 6-Hour Workshop -->
+          <div class="tab-panel active" id="tab-basic" role="tabpanel">
+            <div class="video-embed-grid" id="workshopVideosGrid">
+              <!-- Rendered by app.js -->
+            </div>
+            <h3 style="margin: 0 0 14px; font-size: 1.1rem; font-weight: 800">
+              기초 동영상 강의 커리큘럼 (『따라하며 배우는 지오지브라 1』 연계)
+            </h3>
+            <div class="syllabus-grid" id="basicSyllabusGrid">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- Tab 2: Math Drawing Lectures -->
+          <div class="tab-panel" id="tab-drawing" role="tabpanel">
+            <p class="section-desc" style="margin-bottom: 20px">
+              김동석 선생님의 지오지브라 수학그림 실황 녹화 시리즈입니다. 시험지·교재용 정밀 도형과 그래프 작성 기법을 익힐 수 있습니다.
+            </p>
+            <div class="syllabus-grid" id="drawingSyllabusGrid">
+              <!-- Rendered by app.js -->
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap">
+              <a
+                href="https://cafe.naver.com/geogebra"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                카페 동영상 강의(수학 그림) 게시판 보기 ↗
+              </a>
+              <a
+                href="https://cafe.naver.com/ggbmathpic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                지오지브라 수학그림 전용 카페 ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Tab 3: Guides & Tools -->
+          <div class="tab-panel" id="tab-guides" role="tabpanel">
+            <div class="guides-grid" id="guidesGrid">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- YouTube Channel Banner -->
+          <div class="youtube-banner">
+            <div>
+              <h3>YouTube 채널 · 메타버스 수학 (@KyeongChoi)</h3>
+              <p>
+                최경식 소장의 지오지브라 연수 영상, 3D·메타버스·증강현실(AR) 수학 모델링 강의를 유튜브에서 무료로 시청하세요.
+              </p>
+            </div>
+            <a
+              href="https://www.youtube.com/c/KyeongChoi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              style="background: #ef4444; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35)"
+            >
+              유튜브 채널 바로가기 ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Publications & Books
+           ================================================================== -->
+      <section class="section section-white" id="books">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Publications &amp; Textbooks</span>
+              <h2 class="section-title">연구소 출간 도서 &amp; 연계 교재</h2>
+              <p class="section-desc">
+                초등학생부터 중·고등학생, 대학 공학수학 및 교사 연수까지 폭넓게 활용되는
+                한국지오지브라연구소 주요 도서입니다. 연계된 GeoGebra Book은 바로 열어볼 수 있습니다.
+              </p>
+            </div>
+            <a
+              href="https://cafe.naver.com/geogebra"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              카페 전체 책소개(49건) ↗
+            </a>
+          </div>
+
+          <div class="category-pills" id="bookCategoryPills" style="margin-bottom: 24px">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <div class="books-grid" id="booksGrid">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Community Hub (Naver Cafe + Naver Band + Sister Channels)
+           ================================================================== -->
+      <section class="section" id="community">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Official Communities</span>
+              <h2 class="section-title">함께 배우고 나누는 공식 커뮤니티</h2>
+              <p class="section-desc">
+                질의응답(Q&amp;A)과 깊이 있는 아카이브는 <strong>네이버 카페</strong>에서,
+                최신 소식과 실시간 교류는 <strong>네이버 밴드</strong>에서 이어가고 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-primary-grid">
+            <!-- Naver Cafe Card -->
+            <article class="community-card community-card-cafe">
+              <div class="community-top">
+                <div class="community-brand">
+                  <div class="community-icon cafe" aria-hidden="true">C</div>
+                  <div>
+                    <h3 class="community-name">네이버 카페 · 한국지오지브라연구소</h3>
+                    <div class="community-sub">cafe.naver.com/geogebra · 2008.11.09 개설</div>
+                  </div>
+                </div>
+                <span class="badge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0">
+                  공식 아카이브 &amp; Q&amp;A
+                </span>
+              </div>
+
+              <p style="margin: 0; font-size: 0.93rem; color: var(--ink-700)">
+                지오지브라 질의응답(Q&amp;A), 설치·오류 해결 문서, 동영상 강의(기초·수학그림),
+                도서 예제 자료, 학위·교육공학 논문 및 연수 자료가 18년간 체계적으로 축적되어 있습니다.
+              </p>
+
+              <div class="community-metrics">
+                <div class="metric-box">
+                  <span class="metric-num mono">10,668+</span>
+                  <span class="metric-lbl">누적 회원</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-num mono">6,676+</span>
+                  <span class="metric-lbl">등록 게시글</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-num mono">62만+</span>
+                  <span class="metric-lbl">누적 방문</span>
+                </div>
+              </div>
+
+              <div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap">
+                <a
+                  href="https://cafe.naver.com/geogebra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  style="background: var(--naver-green); box-shadow: 0 4px 12px rgba(3, 199, 90, 0.25)"
+                >
+                  네이버 카페 방문하기 ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Naver Band Card -->
+            <article class="community-card community-card-band">
+              <div class="community-top">
+                <div class="community-brand">
+                  <div class="community-icon band" aria-hidden="true">B</div>
+                  <div>
+                    <h3 class="community-name">네이버 밴드 · 한국지오지브라연구소</h3>
+                    <div class="community-sub">band.us/@geogebra · 2014.10 개설 · 공개 밴드</div>
+                  </div>
+                </div>
+                <span class="badge" style="background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0">
+                  실시간 소식 &amp; 소통
+                </span>
+              </div>
+
+              <p style="margin: 0; font-size: 0.93rem; color: var(--ink-700)">
+                한국지오지브라연구소의 공식 공개 밴드입니다. 신간·수학달력 이벤트, 연수 공지,
+                AI·AR·VR·지오지브라 클래스룸·종이접기 수학 등 최신 교육 트렌드를 실시간으로 공유합니다.
+              </p>
+
+              <div class="community-metrics">
+                <div class="metric-box">
+                  <span class="metric-num mono">3,499+</span>
+                  <span class="metric-lbl">밴드 멤버</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-num mono">12주년+</span>
+                  <span class="metric-lbl">2014년 개설</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-num">공개</span>
+                  <span class="metric-lbl">누구나 열람·가입</span>
+                </div>
+              </div>
+
+              <div class="tag-cloud" id="bandTagCloud" aria-label="밴드 주요 주제 태그">
+                <!-- Rendered by app.js -->
+              </div>
+
+              <div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap">
+                <a
+                  href="https://www.band.us/@geogebra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  style="background: var(--band-green); box-shadow: 0 4px 12px rgba(33, 197, 49, 0.25)"
+                >
+                  공식 밴드 참여하기 ↗
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Secondary Official Channels -->
+          <div class="community-secondary-grid">
+            <a
+              href="https://www.geogebra.org/u/kyeong"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mini-channel-card"
+            >
+              <strong>GeoGebra 공식 프로필 ↗</strong>
+              <span>geogebra.org/u/kyeong · 142+ 책·활동 자료</span>
+            </a>
+            <a
+              href="https://www.youtube.com/c/KyeongChoi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mini-channel-card"
+            >
+              <strong>YouTube 메타버스 수학 ↗</strong>
+              <span>youtube.com/c/KyeongChoi · 연수·모델링 영상</span>
+            </a>
+            <a
+              href="https://cafe.naver.com/ggbmathpic"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mini-channel-card"
+            >
+              <strong>지오지브라 수학그림 카페 ↗</strong>
+              <span>교재·시험지용 정밀 수학 도형 제작 공유</span>
+            </a>
+            <a
+              href="https://cafe.naver.com/mommyggbmath"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mini-channel-card"
+            >
+              <strong>초등학교 지오지브라 카페 ↗</strong>
+              <span>초등학생·학부모와 함께하는 엄지수학</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           About the Institute & Timeline
+           ================================================================== -->
+      <section class="section section-white" id="about">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">About KGI</span>
+              <h2 class="section-title">한국지오지브라연구소 소개</h2>
+              <p class="section-desc">
+                누구나 자유롭게 사용할 수 있는 동적 수학 소프트웨어 GeoGebra를 통해
+                한국 수학교육의 혁신과 대중화를 이끌어 갑니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-card">
+              <h3>연구소 미션 및 활동</h3>
+              <p>
+                <strong>한국지오지브라연구소(GeoGebra Institute of KSTM)</strong>는 오스트리아
+                마르쿠스 호헨바터(Markus Hohenwarter) 박사가 개발하고 <strong>최경식 소장(목원대학교)</strong>이
+                한국어로 번역·보급해 온 GeoGebra의 국내 공식 연구·교육 거점입니다.
+              </p>
+              <p>
+                한국교원대학교 지오지브라연구소(GeoGebra Institute of KNUE) 등 국내외 지역 연구소와
+                협력하여 교사 연수, 수학교육 교재 및 전문 도서 출판, 국내외 학술행사(ATCM 등),
+                3D·증강현실(AR)·인공지능(AI) 기반 융합 수학 콘텐츠 개발을 지속적으로 추진하고 있습니다.
+              </p>
+              <div class="contact-strip">
+                <a href="mailto:kyeong@geogebra.or.kr" class="btn btn-secondary btn-sm">
+                  이메일 문의: kyeong@geogebra.or.kr
+                </a>
+                <a
+                  href="https://www.geogebra.org/u/kyeong"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm"
+                >
+                  소장 GeoGebra 프로필 ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="timeline" id="timelineList" aria-label="연구소 연혁">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         Footer
+         ==================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">한국지오지브라연구소 (KGI)</div>
+            <p class="footer-desc">
+              GeoGebra Institute of KSTM · 수학을 보고, 만지고, 탐구하는 대한민국 지오지브라
+              연구·교육·커뮤니티 공식 홈페이지입니다.
+            </p>
+            <div class="mono" style="font-size: 0.84rem; color: #cbd5e1">
+              Contact: <a href="mailto:kyeong@geogebra.or.kr" style="text-decoration: underline">kyeong@geogebra.or.kr</a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">웹사이트 바로가기</h4>
+            <ul class="footer-links">
+              <li><a href="#featured">추천 컬렉션</a></li>
+              <li><a href="#resources">인터랙티브 자료실</a></li>
+              <li><a href="#lectures">동영상 강의 &amp; 매뉴얼</a></li>
+              <li><a href="#books">출간 도서</a></li>
+              <li><a href="#about">연구소 소개</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">공식 커뮤니티</h4>
+            <ul class="footer-links">
+              <li><a href="https://cafe.naver.com/geogebra" target="_blank" rel="noopener noreferrer">네이버 카페 (한국지오지브라연구소)</a></li>
+              <li><a href="https://www.band.us/@geogebra" target="_blank" rel="noopener noreferrer">네이버 공식 밴드 (@geogebra)</a></li>
+              <li><a href="https://www.youtube.com/c/KyeongChoi" target="_blank" rel="noopener noreferrer">YouTube 메타버스 수학</a></li>
+              <li><a href="https://www.geogebra.org/u/kyeong" target="_blank" rel="noopener noreferrer">GeoGebra 프로필 (Kyeongsik Choi)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">관련 리소스</h4>
+            <ul class="footer-links">
+              <li><a href="https://www.geogebra.org/download" target="_blank" rel="noopener noreferrer">GeoGebra 공식 다운로드</a></li>
+              <li><a href="https://cafe.naver.com/ggbmathpic" target="_blank" rel="noopener noreferrer">지오지브라 수학그림 카페</a></li>
+              <li><a href="https://cafe.naver.com/mommyggbmath" target="_blank" rel="noopener noreferrer">초등학교 지오지브라 카페</a></li>
+              <li><a href="http://cindyjs.kr" target="_blank" rel="noopener noreferrer">CindyJS 한국어 안내</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 한국지오지브라연구소 (Korean GeoGebra Institute). All rights reserved.</span>
+          <span>Domain: geogebra.or.kr · Powered by GeoGebra Resources</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ====================================================================
+         Interactive GeoGebra Viewer Modal
+         ==================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="viewerModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span class="badge badge-activity" id="modalTypeBadge">활동</span>
+            <h3 class="modal-title" id="modalTitle">자료 제목</h3>
+          </div>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">×</button>
+        </div>
+
+        <div class="modal-body" id="modalBody">
+          <!-- Dynamically populated with GeoGebra iframe or Book showcase -->
+        </div>
+
+        <div class="modal-footer">
+          <span class="modal-meta mono" id="modalMeta">GeoGebra ID: —</span>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="modalCopyBtn">
+              링크 복사
+            </button>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+              id="modalOriginalLink"
+            >
+              GeoGebra 원본에서 열기 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
