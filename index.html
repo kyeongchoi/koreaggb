@@ -290,11 +290,22 @@
             <button type="button" class="lab-tab" data-app="classic">클래식 (Classic)</button>
           </div>
           <div class="lab-frame-wrap">
+            <div class="lab-placeholder" id="ggbLabPlaceholder">
+              <div class="lab-placeholder-inner">
+                <span class="lab-placeholder-icon" aria-hidden="true">🧮</span>
+                <h3 id="labPlaceholderTitle">그래픽 계산기 (Graphing)</h3>
+                <p>
+                  아래 버튼을 누르면 브라우저 안에서 바로 지오지브라 웹 계산기가 실행됩니다.
+                </p>
+                <button type="button" class="btn btn-primary" id="startLabBtn">
+                  지오지브라 웹 계산기 시작하기
+                </button>
+              </div>
+            </div>
             <iframe
               id="ggbLabFrame"
               title="GeoGebra 웹 계산기"
-              src="https://www.geogebra.org/graphing?embed"
-              loading="lazy"
+              hidden
               allowfullscreen
             ></iframe>
           </div>

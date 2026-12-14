@@ -215,6 +215,9 @@
     resourceGrid: document.getElementById("resourceGrid"),
     labTabs: document.getElementById("labTabs"),
     ggbLabFrame: document.getElementById("ggbLabFrame"),
+    ggbLabPlaceholder: document.getElementById("ggbLabPlaceholder"),
+    labPlaceholderTitle: document.getElementById("labPlaceholderTitle"),
+    startLabBtn: document.getElementById("startLabBtn"),
   };
 
   /* --------------------------------------------------------------------------
@@ -418,22 +421,56 @@
 
   function initInteractiveLab() {
     if (!el.labTabs || !el.ggbLabFrame) return;
-    const appUrls = {
-      graphing: "https://www.geogebra.org/graphing?embed",
-      geometry: "https://www.geogebra.org/geometry?embed",
-      "3d": "https://www.geogebra.org/3d?embed",
-      classic: "https://www.geogebra.org/classic?embed",
+    const apps = {
+      graphing: {
+        label: "그래픽 계산기 (Graphing)",
+        url: "https://www.geogebra.org/graphing?embed",
+      },
+      geometry: {
+        label: "기하 (Geometry)",
+        url: "https://www.geogebra.org/geometry?embed",
+      },
+      "3d": {
+        label: "3차원 계산기 (3D)",
+        url: "https://www.geogebra.org/3d?embed",
+      },
+      classic: {
+        label: "클래식 (Classic)",
+        url: "https://www.geogebra.org/classic?embed",
+      },
     };
+
+    let selectedApp = "graphing";
+    let isLabStarted = false;
+
+    function launchLab(appKey) {
+      const target = apps[appKey];
+      if (!target) return;
+      isLabStarted = true;
+      if (el.ggbLabPlaceholder) el.ggbLabPlaceholder.hidden = true;
+      el.ggbLabFrame.hidden = false;
+      el.ggbLabFrame.src = target.url;
+    }
+
+    el.startLabBtn?.addEventListener("click", () => {
+      launchLab(selectedApp);
+    });
 
     el.labTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".lab-tab");
       if (!btn) return;
       const appKey = btn.dataset.app;
-      if (!appUrls[appKey]) return;
+      if (!apps[appKey]) return;
 
+      selectedApp = appKey;
       el.labTabs.querySelectorAll(".lab-tab").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      el.ggbLabFrame.src = appUrls[appKey];
+
+      if (isLabStarted) {
+        launchLab(appKey);
+      } else if (el.labPlaceholderTitle) {
+        el.labPlaceholderTitle.textContent = apps[appKey].label;
+      }
     });
   }
 
