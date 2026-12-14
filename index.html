@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국 지오지브라 연구소 | GeoGebra Institute of Korea</title>
+  <meta
+    name="description"
+    content="한국 지오지브라 연구소(GeoGebra Institute of Korea) - 동적 수학 소프트웨어 지오지브라 연구, 교사 연수, 수학·예술 융합 모델링 학습자료 보급"
+  />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="한국 지오지브라 연구소 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <ellipse
+              cx="18"
+              cy="18"
+              rx="14"
+              ry="10.5"
+              transform="rotate(-24 18 18)"
+              stroke="currentColor"
+              stroke-width="2.2"
+            />
+            <circle cx="9.5" cy="11.5" r="3.2" fill="#6161FF" />
+            <circle cx="23.5" cy="8.5" r="3.2" fill="#6161FF" />
+            <circle cx="30" cy="18" r="3.2" fill="#6161FF" />
+            <circle cx="21.5" cy="27.5" r="3.2" fill="#6161FF" />
+            <circle cx="8" cy="23.5" r="3.2" fill="#6161FF" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>한국 지오지브라 연구소</strong>
+          <small>GeoGebra Institute of Korea</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#about">연구소 소개</a>
+        <a href="#notices">공지사항</a>
+        <a href="#resources">자료실</a>
+        <a href="#apps">지오지브라 앱</a>
+        <a href="#activities">연수·도서</a>
+        <a href="#contact" class="nav-cta">문의하기</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="badge">International GeoGebra Institute · Korea</span>
+          <h1>
+            수학을 보고, 만지고, 탐구하는<br />
+            <span class="text-accent">동적 수학 교육</span>의 중심
+          </h1>
+          <p class="hero-desc">
+            한국 지오지브라 연구소는 대수·기하·3D·확률과 통계를 아우르는
+            무료 동적 수학 소프트웨어 <strong>GeoGebra</strong>를 국내 교육 현장에 보급하고,
+            교사 연수 및 수학·예술·STEAM 융합 학습자료를 연구·공유합니다.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://www.geogebra.org/u/kyeong"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              GeoGebra 자료실 바로가기
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#notices" class="btn btn-secondary">공지사항 보기</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>오픈소스 학습자료</dt>
+              <dd>기하 · 3D · 확률 · STEAM</dd>
+            </div>
+            <div>
+              <dt>교육 대상</dt>
+              <dd>초·중·고·대학 수학교육</dd>
+            </div>
+            <div>
+              <dt>글로벌 네트워크</dt>
+              <dd>International GeoGebra Institute</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-card" aria-label="지오지브라 핵심 영역">
+          <div class="hero-card-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="hero-card-title">GeoGebra Dynamic Exploration</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="formula-row">
+              <span class="formula-tag">함수</span>
+              <code>f(x) = a · cos(b·x + c)</code>
+            </div>
+            <div class="formula-row">
+              <span class="formula-tag">기하</span>
+              <code>Circle(A, B, C) → 외접원 작도</code>
+            </div>
+            <div class="formula-row">
+              <span class="formula-tag">3D</span>
+              <code>Surface(r·cos(u)·sin(v), ...)</code>
+            </div>
+            <div class="formula-row">
+              <span class="formula-tag">융합</span>
+              <code>문화유산 · 명화 작도 · AI 탐구</code>
+            </div>
+            <div class="hero-card-footer">
+              <span>직접 조작하며 원리를 발견하는 수학</span>
+              <a href="#interactive-lab" class="inline-link">웹에서 체험하기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">ABOUT INSTITUTE</span>
+          <h2>한국 지오지브라 연구소 소개</h2>
+          <p>
+            지오지브라(GeoGebra)를 통해 수학교육의 시각화·탐구 중심 혁신을 이끌며,
+            교사와 학생 누구나 자유롭게 활용할 수 있는 열린 수학교육 생태계를 만들어 갑니다.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📐</div>
+            <h3>수학교육 연구 및 자료 개발</h3>
+            <p>
+              초·중·고 교과 과정과 대학 수학을 아우르는 동적 애플릿,
+              시각화 모델, AI 연계 수학 탐구 자료를 지속적으로 개발합니다.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎓</div>
+            <h3>교사 연수 및 워크숍</h3>
+            <p>
+              현장 수학교사 및 예비교사를 대상으로 지오지브라 기초부터
+              3D 모델링, 수업 설계까지 실습 중심의 연수를 운영합니다.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎨</div>
+            <h3>수학·예술·STEAM 융합</h3>
+            <p>
+              한국의 문화유산 모델링, 세계 명화 작도, 태양계 및 놀이동산 구현 등
+              창의적 융합 콘텐츠로 수학의 아름다움을 확장합니다.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🌐</div>
+            <h3>국내외 커뮤니티 교류</h3>
+            <p>
+              국제 지오지브라 연구소(IGI) 네트워크와 협력하여 최신 기능 안내,
+              한국어 번역·보급 및 국내 사용자 커뮤니티를 지원합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notices Section (Managed via Google Apps Script Admin) -->
+    <section class="section section-alt" id="notices">
+      <div class="container">
+        <div class="notice-header-bar">
+          <div>
+            <span class="section-kicker">ANNOUNCEMENTS</span>
+            <h2>공지사항</h2>
+            <p>연구소 소식, 교사 연수 안내, 신규 지오지브라 자료 업데이트를 확인하세요.</p>
+          </div>
+          <div class="notice-header-actions">
+            <span class="sync-badge" id="syncStatusBadge" title="Google Apps Script 연동 상태">
+              연동 확인 중...
+            </span>
+            <button type="button" class="btn btn-outline-sm" id="openAdminBtn">
+              🔒 관리자
+            </button>
+          </div>
+        </div>
+
+        <div class="notice-toolbar">
+          <div class="filter-pills" id="noticeFilterPills" role="tablist" aria-label="공지 카테고리">
+            <button type="button" class="pill active" data-category="전체">전체</button>
+            <button type="button" class="pill" data-category="공지">공지</button>
+            <button type="button" class="pill" data-category="연수">연수</button>
+            <button type="button" class="pill" data-category="자료">자료</button>
+            <button type="button" class="pill" data-category="행사">행사</button>
+          </div>
+          <div class="search-box">
+            <input
+              type="search"
+              id="noticeSearchInput"
+              placeholder="공지 제목 또는 내용 검색..."
+              aria-label="공지사항 검색"
+            />
+          </div>
+        </div>
+
+        <div class="notice-board" id="noticeList" aria-live="polite">
+          <div class="notice-loading">공지사항을 불러오는 중입니다...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GeoGebra Resources Section (geogebra.org/u/kyeong) -->
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-kicker">GEOGEBRA RESOURCES</span>
+            <h2>지오지브라 대표 학습자료</h2>
+            <p>
+              GeoGebra 공식 프로필(<code>geogebra.org/u/kyeong</code>)에 공개된
+              교과 수학, 3D 기하, 확률·통계 및 예술 융합 모델링 자료를 주제별로 만나보세요.
+            </p>
+          </div>
+          <a
+            href="https://www.geogebra.org/u/kyeong"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            전체 자료실 보기 ↗
+          </a>
+        </div>
+
+        <div class="filter-pills resource-filters" id="resourceFilterPills">
+          <button type="button" class="pill active" data-filter="all">전체</button>
+          <button type="button" class="pill" data-filter="curriculum">교과 수학·기하</button>
+          <button type="button" class="pill" data-filter="3d-prob">3D·확률·분석</button>
+          <button type="button" class="pill" data-filter="steam">예술·STEAM 융합</button>
+        </div>
+
+        <div class="grid-3" id="resourceGrid">
+          <!-- Populated by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive GeoGebra Web Lab -->
+    <section class="section section-alt" id="interactive-lab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">INTERACTIVE LAB</span>
+          <h2>웹에서 바로 실행하는 지오지브라</h2>
+          <p>
+            별도 설치 없이 브라우저에서 그래프, 기하, 3D 계산기를 바로 체험해 보세요.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs" id="labTabs" role="tablist">
+            <button type="button" class="lab-tab active" data-app="graphing">그래픽 계산기</button>
+            <button type="button" class="lab-tab" data-app="geometry">기하 (Geometry)</button>
+            <button type="button" class="lab-tab" data-app="3d">3차원 계산기 (3D)</button>
+            <button type="button" class="lab-tab" data-app="classic">클래식 (Classic)</button>
+          </div>
+          <div class="lab-frame-wrap">
+            <iframe
+              id="ggbLabFrame"
+              title="GeoGebra 웹 계산기"
+              src="https://www.geogebra.org/graphing?embed"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GeoGebra Apps & Downloads -->
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">GEOGEBRA SUITE</span>
+          <h2>지오지브라 프로그램 및 앱 안내</h2>
+          <p>
+            PC, 태블릿, 스마트폰 어디서나 무료로 사용할 수 있는 공식 지오지브라 도구입니다.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <a
+            class="app-card"
+            href="https://www.geogebra.org/calculator"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-badge">통합</span>
+            <h3>계산기 스위트 (Calculator Suite)</h3>
+            <p>그래프, 기하, 3D, 확률, CAS를 하나의 앱에서 통합적으로 탐구합니다.</p>
+            <span class="app-link">바로 실행 ↗</span>
+          </a>
+          <a
+            class="app-card"
+            href="https://www.geogebra.org/graphing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-badge">함수</span>
+            <h3>그래픽 계산기 (Graphing)</h3>
+            <p>함수 그래프, 방정식 해, 도함수·적분 시각화 및 슬라이더 조작을 지원합니다.</p>
+            <span class="app-link">바로 실행 ↗</span>
+          </a>
+          <a
+            class="app-card"
+            href="https://www.geogebra.org/geometry"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-badge">기하</span>
+            <h3>기하 (Geometry)</h3>
+            <p>점, 선, 원, 다각형 작도와 합동·닮음·변환을 직관적으로 탐구합니다.</p>
+            <span class="app-link">바로 실행 ↗</span>
+          </a>
+          <a
+            class="app-card"
+            href="https://www.geogebra.org/3d"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-badge">입체</span>
+            <h3>3차원 계산기 (3D Calculator)</h3>
+            <p>공간도형, 곡면, 벡터, 입체 회전체를 3D로 조작하고 증강현실(AR)로 확인합니다.</p>
+            <span class="app-link">바로 실행 ↗</span>
+          </a>
+          <a
+            class="app-card"
+            href="https://www.geogebra.org/classic"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-badge">올인원</span>
+            <h3>지오지브라 클래식 6 (Classic)</h3>
+            <p>대수, 기하, 스프레드시트, CAS, 확률분포 계산기를 한 화면에서 제공합니다.</p>
+            <span class="app-link">바로 실행 ↗</span>
+          </a>
+          <a
+            class="app-card"
+            href="https://www.geogebra.org/download"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="app-badge">설치</span>
+            <h3>오프라인 설치 파일 다운로드</h3>
+            <p>Windows, macOS, Linux, iOS, Android용 공식 오프라인 설치 프로그램을 내려받습니다.</p>
+            <span class="app-link">다운로드 페이지 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities: Workshops & Publications -->
+    <section class="section section-alt" id="activities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">WORKSHOPS &amp; BOOKS</span>
+          <h2>연수 · 출판 · 교육 지원</h2>
+          <p>
+            지오지브라의 효과적인 수업 적용을 위한 다양한 교육 프로그램과 학습 가이드를 제공합니다.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-panel">
+            <h3>교사 직무연수 및 워크숍</h3>
+            <p>
+              초·중등 수학교사 및 예비교사를 위한 단계별 지오지브라 실습 연수,
+              수업 자료 제작 컨설팅, 학교 방문 특강을 지원합니다.
+            </p>
+            <ul class="check-list">
+              <li>지오지브라 기초 작도 및 슬라이더 활용</li>
+              <li>3D 기하 및 통계 시뮬레이션 수업 설계</li>
+              <li>AI 도구와 지오지브라를 결합한 탐구 수업</li>
+            </ul>
+          </article>
+          <article class="info-panel">
+            <h3>활용 도서 및 교재 연구</h3>
+            <p>
+              지오지브라 입문서부터 고급 모델링, 수학 문제 시각화,
+              예술·문화유산 융합 작도까지 체계적인 교재와 워크북을 연구합니다.
+            </p>
+            <ul class="check-list">
+              <li>교과 연계 동적 수학 탐구 워크북</li>
+              <li>3D 모델링 및 수학·예술 융합 예제집</li>
+              <li>GeoGebra Book 기반 온라인 학습 콘텐츠</li>
+            </ul>
+          </article>
+          <article class="info-panel">
+            <h3>커뮤니티 및 자료 공유</h3>
+            <p>
+              전국 수학교사와 학생들이 제작한 우수한 지오지브라 애플릿을 공유하고,
+              함께 성장하는 오픈소스 수학교육 문화를 확산합니다.
+            </p>
+            <ul class="check-list">
+              <li>지오지브라 공식 플랫폼 오픈 자료실 운영</li>
+              <li>수업 적용 사례 및 활동지 교류</li>
+              <li>국내 지오지브라 학술·교육 행사 안내</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="section-kicker">CONTACT</span>
+            <h2>연구소 문의 및 연수 신청</h2>
+            <p>
+              지오지브라 교사 연수, 특강, 학습자료 협업 및 연구소 관련 문의는
+              아래 공식 이메일로 연락해 주세요.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:kyeong@mokwon.ac.kr" class="contact-email">
+              <span aria-hidden="true">✉</span>
+              kyeong@mokwon.ac.kr
+            </a>
+            <a
+              href="https://www.geogebra.org/u/kyeong"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              GeoGebra 공식 자료실 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (ONLY place where 최경식(목원대학교 교수) appears) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>한국 지오지브라 연구소</strong>
+        <span>GeoGebra Institute of Korea</span>
+        <p class="footer-director">최경식(목원대학교 교수)</p>
+        <p class="footer-email">
+          이메일: <a href="mailto:kyeong@mokwon.ac.kr">kyeong@mokwon.ac.kr</a>
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#about">연구소 소개</a></li>
+            <li><a href="#notices">공지사항</a></li>
+            <li><a href="#resources">자료실</a></li>
+            <li><a href="#apps">지오지브라 앱</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>외부 링크</h4>
+          <ul>
+            <li>
+              <a href="https://www.geogebra.org/u/kyeong" target="_blank" rel="noopener noreferrer">
+                GeoGebra 자료실 ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer">
+                GeoGebra 공식 홈페이지 ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://www.geogebra.org/download" target="_blank" rel="noopener noreferrer">
+                프로그램 다운로드 ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear"></span> 한국 지오지브라 연구소 (GeoGebra Institute of Korea). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Notice Detail Modal -->
+  <div class="modal-backdrop" id="noticeDetailModal" hidden aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="notice-badge" id="detailModalCategory">공지</span>
+          <span class="notice-date" id="detailModalDate"></span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="noticeDetailModal" aria-label="닫기">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 id="detailModalTitle"></h3>
+        <div class="detail-content" id="detailModalContent"></div>
+        <div class="detail-link-wrap" id="detailModalLinkWrap" hidden>
+          <a id="detailModalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            관련 링크 열기 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notice Admin Modal (Google Apps Script) -->
+  <div class="modal-backdrop" id="adminModal" hidden aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminModalTitle">공지사항 관리자 (Google Apps Script)</h3>
+          <p class="modal-subtitle" id="adminModeSubtitle">
+            구글 앱스 스크립트와 연동하여 공지사항을 등록·수정·삭제할 수 있습니다.
+          </p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="닫기">
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step 1: Admin Login -->
+        <div id="adminLoginView">
+          <div class="admin-status-box" id="adminStatusBox"></div>
+          <form id="adminLoginForm" class="stack-form">
+            <label class="form-field">
+              <span>관리자 비밀번호</span>
+              <input
+                type="password"
+                id="adminPasswordInput"
+                required
+                autocomplete="current-password"
+                placeholder="Google Apps Script에 설정한 관리자 비밀번호 입력"
+              />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="adminLoginBtn">로그인</button>
+            </div>
+            <p class="form-hint" id="adminLoginHint"></p>
+          </form>
+        </div>
+
+        <!-- Step 2: Admin Dashboard -->
+        <div id="adminDashboardView" hidden>
+          <div class="admin-bar">
+            <span class="admin-logged-badge">✓ 관리자 인증됨</span>
+            <button type="button" class="btn btn-outline-sm" id="adminLogoutBtn">로그아웃</button>
+          </div>
+
+          <form id="noticeForm" class="stack-form admin-editor">
+            <input type="hidden" id="editNoticeId" />
+            <div class="form-row-2">
+              <label class="form-field">
+                <span>카테고리</span>
+                <select id="noticeCategoryInput">
+                  <option value="공지">공지</option>
+                  <option value="연수">연수</option>
+                  <option value="자료">자료</option>
+                  <option value="행사">행사</option>
+                </select>
+              </label>
+              <label class="form-field checkbox-field">
+                <input type="checkbox" id="noticePinnedInput" />
+                <span>상단 고정 공지로 표시</span>
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span>제목 *</span>
+              <input
+                type="text"
+                id="noticeTitleInput"
+                required
+                maxlength="120"
+                placeholder="공지사항 제목을 입력하세요"
+              />
+            </label>
+
+            <label class="form-field">
+              <span>내용 *</span>
+              <textarea
+                id="noticeContentInput"
+                rows="5"
+                required
+                placeholder="공지사항 본문 내용을 입력하세요"
+              ></textarea>
+            </label>
+
+            <label class="form-field">
+              <span>관련 링크 (선택)</span>
+              <input
+                type="url"
+                id="noticeLinkInput"
+                placeholder="https://www.geogebra.org/..."
+              />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveNoticeBtn">공지 등록</button>
+              <button type="button" class="btn btn-secondary" id="cancelEditBtn" hidden>수정 취소</button>
+            </div>
+            <p class="form-message" id="adminFormMessage" role="status"></p>
+          </form>
+
+          <div class="admin-list-section">
+            <h4>등록된 공지사항 관리</h4>
+            <div id="adminNoticeList" class="admin-notice-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
