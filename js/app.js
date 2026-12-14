@@ -214,7 +214,7 @@
     resourceFilterPills: document.getElementById("resourceFilterPills"),
     resourceGrid: document.getElementById("resourceGrid"),
     labTabs: document.getElementById("labTabs"),
-    ggbLabFrame: document.getElementById("ggbLabFrame"),
+    ggbLabContainer: document.getElementById("ggbLabContainer"),
     ggbLabPlaceholder: document.getElementById("ggbLabPlaceholder"),
     labPlaceholderTitle: document.getElementById("labPlaceholderTitle"),
     startLabBtn: document.getElementById("startLabBtn"),
@@ -419,37 +419,106 @@
       .join("");
   }
 
+  function loadDeployGgbScript() {
+    if (window.GGBApplet) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-ggb-deploy="true"]');
+      if (existing) {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error("deployggb.js load failed")), {
+          once: true,
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://www.geogebra.org/apps/deployggb.js";
+      script.async = true;
+      script.dataset.ggbDeploy = "true";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("deployggb.js load failed"));
+      document.head.appendChild(script);
+    });
+  }
+
   function initInteractiveLab() {
-    if (!el.labTabs || !el.ggbLabFrame) return;
+    if (!el.labTabs || !el.ggbLabContainer) return;
     const apps = {
       graphing: {
         label: "그래픽 계산기 (Graphing)",
-        url: "https://www.geogebra.org/graphing?embed",
+        appName: "graphing",
+        fallbackUrl: "https://www.geogebra.org/graphing?embed&lang=ko",
       },
       geometry: {
         label: "기하 (Geometry)",
-        url: "https://www.geogebra.org/geometry?embed",
+        appName: "geometry",
+        fallbackUrl: "https://www.geogebra.org/geometry?embed&lang=ko",
       },
       "3d": {
         label: "3차원 계산기 (3D)",
-        url: "https://www.geogebra.org/3d?embed",
+        appName: "3d",
+        fallbackUrl: "https://www.geogebra.org/3d?embed&lang=ko",
       },
       classic: {
         label: "클래식 (Classic)",
-        url: "https://www.geogebra.org/classic?embed",
+        appName: "classic",
+        fallbackUrl: "https://www.geogebra.org/classic?embed&lang=ko",
       },
     };
 
     let selectedApp = "graphing";
     let isLabStarted = false;
 
-    function launchLab(appKey) {
+    async function launchLab(appKey) {
       const target = apps[appKey];
       if (!target) return;
       isLabStarted = true;
-      if (el.ggbLabPlaceholder) el.ggbLabPlaceholder.hidden = true;
-      el.ggbLabFrame.hidden = false;
-      el.ggbLabFrame.src = target.url;
+
+      if (el.startLabBtn) {
+        el.startLabBtn.disabled = true;
+        el.startLabBtn.textContent = "한국어 지오지브라 불러오는 중...";
+      }
+
+      try {
+        await loadDeployGgbScript();
+        if (el.ggbLabPlaceholder) el.ggbLabPlaceholder.hidden = true;
+        el.ggbLabContainer.hidden = false;
+        el.ggbLabContainer.innerHTML = "";
+
+        const hostId = "ggb-applet-host";
+        const hostDiv = document.createElement("div");
+        hostDiv.id = hostId;
+        el.ggbLabContainer.appendChild(hostDiv);
+
+        const rect = el.ggbLabContainer.getBoundingClientRect();
+        const width = Math.max(Math.floor(rect.width), 320);
+        const height = Math.max(Math.floor(rect.height), 540);
+
+        const params = {
+          appName: target.appName,
+          width,
+          height,
+          showToolBar: true,
+          showAlgebraInput: true,
+          showMenuBar: true,
+          language: "ko",
+          country: "KR",
+        };
+
+        const applet = new window.GGBApplet(params, true);
+        applet.inject(hostId);
+      } catch {
+        // Fallback to iframe if deployggb.js fails
+        if (el.ggbLabPlaceholder) el.ggbLabPlaceholder.hidden = true;
+        el.ggbLabContainer.hidden = false;
+        el.ggbLabContainer.innerHTML = `<iframe title="GeoGebra 웹 계산기" src="${escapeHtml(
+          target.fallbackUrl
+        )}" allowfullscreen></iframe>`;
+      } finally {
+        if (el.startLabBtn) {
+          el.startLabBtn.disabled = false;
+          el.startLabBtn.textContent = "지오지브라 웹 계산기 시작하기";
+        }
+      }
     }
 
     el.startLabBtn?.addEventListener("click", () => {
